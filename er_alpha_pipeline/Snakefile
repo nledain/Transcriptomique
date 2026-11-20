@@ -1,0 +1,9 @@
+configfile: "config/config.txt"
+
+include: "workflow/rules/rnaseq.smk"
+
+rule all:
+    input:
+        expand("results/rnaseq/qc/{sample}_fastqc.html", sample=config["samples"]),
+        expand("results/rnaseq/counts/{sample}.counts.txt", sample=config["samples"])
+

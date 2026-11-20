@@ -1,0 +1,65 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-11-19 21:29:58
+  Workflow ID: 87148437-a025-47c8-b1b7-34e067f9318b
+  Platform: Linux-7.2.10-200.fc44.x86_64-x86_64-with-glibc2.43
+  Host: fedora
+  User: ugolessire
+  Snakemake version: 9.27.2
+  Python version: 3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]
+  Command: /home/ugolessire/miniforge3/envs/snakemake/bin/snakemake --cores 2
+  Snakefile: /home/ugolessire/Documents/Etude/INSA 4A/Transcriptomique/er_alpha_pipeline/Snakefile
+  Base directory: /home/ugolessire/Documents/Etude/INSA 4A/Transcriptomique/er_alpha_pipeline
+  Run directory: /home/ugolessire/Documents/Etude/INSA 4A/Transcriptomique/er_alpha_pipeline
+  Working directory: /home/ugolessire/Documents/Etude/INSA 4A/Transcriptomique/er_alpha_pipeline
+  Config file(s): ['config/config.yaml']
+  Config MD5: 9526baa796fe81f08080fab31b8222d8
+
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 2
+Rules claiming more threads will be scaled down.
+Job stats:
+job           count
+----------  -------
+hello_test        2
+all               1
+total             3
+
+Select jobs to execute...
+Execute 2 jobs...
+[Thu Nov 19 21:29:58 2026]
+localrule hello_test:
+    output: results/test/sample1_hello.txt
+    jobid: 1
+    reason: Missing output files: results/test/sample1_hello.txt
+    wildcards: sample=sample1
+    resources: tmpdir=/tmp
+[Thu Nov 19 21:29:58 2026]
+localrule hello_test:
+    output: results/test/sample2_hello.txt
+    jobid: 2
+    reason: Missing output files: results/test/sample2_hello.txt
+    wildcards: sample=sample2
+    resources: tmpdir=/tmp
+[Thu Nov 19 21:29:58 2026]
+Finished jobid: 1 (Rule: hello_test)
+1 of 3 steps (33%) done
+[Thu Nov 19 21:29:58 2026]
+Finished jobid: 2 (Rule: hello_test)
+2 of 3 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Thu Nov 19 21:29:58 2026]
+localrule all:
+    input: results/test/sample1_hello.txt, results/test/sample2_hello.txt
+    jobid: 0
+    reason: Input files updated by another job: results/test/sample1_hello.txt, results/test/sample2_hello.txt
+    resources: tmpdir=/tmp
+[Thu Nov 19 21:29:58 2026]
+Finished jobid: 0 (Rule: all)
+3 of 3 steps (100%) done
+Complete log(s): /home/ugolessire/Documents/Etude/INSA 4A/Transcriptomique/er_alpha_pipeline/.snakemake/log/2026-11-19T212958.081641.snakemake.log
+Elapsed time: 0:00:00.190352
