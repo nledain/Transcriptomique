@@ -1,0 +1,27 @@
+import pandas as pd
+
+# Lecture du tableau des échantillons
+SAMPLES = pd.read_csv("config/samples.tsv", sep="\t")
+
+#focntion python pour récup les deux fichiers lié à un échantillon et donner en input à la rule
+def get_fastqs(wildcards):
+	sample=SAMPLES.loc[SAMPLES["sample_id"]==wildcards.sample)]
+	
+	#A MODIF SI CHEMIN RELATIF ONT CHANGE
+	return ["raw/"+sample["lane1"].iloc[0],
+		"raw/"+sample["lane2"].iloc[0]]
+
+rule concatenate_lanes:
+	input:
+		get_fastqs
+	output:
+		"results/rnaseq/concatenate/single_{sample}.fastq.gz"
+	threads: 1
+	log:
+		".snakemake/log/rnaseq/single/concatenate_{sample}.log"
+	conda:
+		"workflow/envs/rnaseq.yaml"
+	shell:
+		"""
+		cat {input} > {output}
+		"""
