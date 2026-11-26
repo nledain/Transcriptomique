@@ -1,0 +1,117 @@
+INFO  @ 26 Nov 2026 13:56:18: [36 MB] Execution: requested=8, source=default, available=18, threads=8 (including caller), process_backend=auto, max_process_workers=7 
+INFO  @ 26 Nov 2026 13:56:18: [36 MB] 
+# Command line: callpeak -t aligned/E2.bam -c aligned/INPUT.bam -f BAM -g hs -n ERa_E2 -q 0.01 -B --SPMR --outdir macs_out
+# ARGUMENTS LIST:
+# name = ERa_E2
+# format = BAM
+# ChIP-seq file = ['aligned/E2.bam']
+# control file = ['aligned/INPUT.bam']
+# effective genome size = 2.91e+09
+# band width = 300
+# model fold = [5, 50]
+# qvalue cutoff = 1.00e-02
+# The maximum gap between significant sites is assigned as the read length/tag size.
+# The minimum length of peaks is assigned as the predicted fragment length "d".
+# Larger dataset will be scaled towards smaller dataset.
+# Range for calculating regional lambda is: 1000 bps and 10000 bps
+# Broad region calling is off
+# Paired-End mode is off
+# MACS will save fragment pileup signal per million reads
+ 
+INFO  @ 26 Nov 2026 13:56:18: [36 MB] #1 read tag files... 
+INFO  @ 26 Nov 2026 13:56:18: [36 MB] #1 read treatment tags... 
+INFO  @ 26 Nov 2026 13:56:19: [92 MB]  1000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:20: [98 MB]  2000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:20: [99 MB]  3000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:21: [102 MB]  4000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:21: [104 MB]  5000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:22: [110 MB]  6000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:22: [115 MB]  7000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:23: [120 MB]  8000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:24: [123 MB]  9000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:26: [130 MB]  10000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:26: [133 MB]  11000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:27: [141 MB]  12000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:27: [143 MB]  13000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:28: [151 MB]  14000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:28: [153 MB]  15000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:29: [161 MB]  16000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:29: [161 MB]  17000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:30: [163 MB]  18000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:30: [165 MB]  19000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:31: [169 MB]  20000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:31: [181 MB]  21000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:32: [181 MB]  22000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:32: [181 MB]  23000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:33: [187 MB]  24000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:33: [187 MB]  25000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:33: [208 MB] 25360926 reads have been read. 
+INFO  @ 26 Nov 2026 13:56:34: [208 MB] #1.2 read input tags... 
+INFO  @ 26 Nov 2026 13:56:34: [233 MB]  1000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:35: [246 MB]  2000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:36: [254 MB]  3000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:36: [254 MB]  4000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:37: [254 MB]  5000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:37: [254 MB]  6000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:38: [258 MB]  7000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:38: [264 MB]  8000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:39: [267 MB]  9000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:40: [269 MB]  10000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:40: [270 MB]  11000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:41: [282 MB]  12000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:41: [282 MB]  13000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:42: [289 MB]  14000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:42: [290 MB]  15000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:43: [293 MB]  16000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:43: [301 MB]  17000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:44: [304 MB]  18000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:45: [307 MB]  19000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:45: [314 MB]  20000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:46: [317 MB]  21000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:46: [320 MB]  22000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:47: [324 MB]  23000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:48: [329 MB]  24000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:48: [331 MB]  25000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:48: [338 MB]  26000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:49: [341 MB]  27000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:50: [351 MB]  28000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:50: [351 MB]  29000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:51: [353 MB]  30000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:51: [361 MB]  31000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:52: [367 MB]  32000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:52: [367 MB]  33000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:53: [368 MB]  34000000 reads parsed 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] 34166430 reads have been read. 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1 tag size is determined as 75 bps 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1 tag size = 75.0 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1  total tags in treatment: 25360926 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1 user defined the maximum tags... 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1 filter out redundant tags at the same location and the same strand by allowing at most 1 tag(s) 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1  tags after filtering in treatment: 17352198 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1  Redundant rate of treatment: 0.32 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1  total tags in control: 34166430 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1 user defined the maximum tags... 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1 filter out redundant tags at the same location and the same strand by allowing at most 1 tag(s) 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1  tags after filtering in control: 30943050 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1  Redundant rate of control: 0.09 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #1 finished! 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #2 Build Peak Model... 
+INFO  @ 26 Nov 2026 13:56:53: [399 MB] #2 looking for paired plus/minus strand peaks... 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #2 Total number of paired peaks: 27699 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #2 Model building with cross-correlation: Done 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #2 finished! 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #2 predicted fragment length is 180 bps 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #2 alternative fragment length(s) may be 180 bps 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #2.2 Generate R script for model : macs_out/ERa_E2_model.r 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #3 Call peaks... 
+INFO  @ 26 Nov 2026 13:56:53: [400 MB] #3 Pre-compute pvalue-qvalue table... 
+INFO  @ 26 Nov 2026 13:56:53: [401 MB] Peak process backend: fork, workers=7 
+INFO  @ 26 Nov 2026 13:56:59: [401 MB] #3 In the peak calling step, the following will be performed simultaneously: 
+INFO  @ 26 Nov 2026 13:56:59: [401 MB] #3   Write bedGraph files for treatment pileup (after scaling if necessary)... ERa_E2_treat_pileup.bdg 
+INFO  @ 26 Nov 2026 13:56:59: [401 MB] #3   Write bedGraph files for control lambda (after scaling if necessary)... ERa_E2_control_lambda.bdg 
+INFO  @ 26 Nov 2026 13:56:59: [401 MB] #3   --SPMR is requested, so pileup will be normalized by sequencing depth in million reads. 
+INFO  @ 26 Nov 2026 13:56:59: [401 MB] #3 Call peaks for each chromosome... 
+INFO  @ 26 Nov 2026 13:58:32: [613 MB] #4 Write output xls file... macs_out/ERa_E2_peaks.xls 
+INFO  @ 26 Nov 2026 13:58:32: [613 MB] #4 Write peak in narrowPeak format file... macs_out/ERa_E2_peaks.narrowPeak 
+INFO  @ 26 Nov 2026 13:58:32: [613 MB] #4 Write summits bed file... macs_out/ERa_E2_summits.bed 
+INFO  @ 26 Nov 2026 13:58:32: [613 MB] Done! 

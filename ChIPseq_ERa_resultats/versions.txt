@@ -1,0 +1,7 @@
+Date : Thu Nov 26 22:30:36 CET 2026
+/home/data/biosciences/Practical_Epigenomics/conda_env/epigenomics/bin/bowtie2-align-s-v256 version 2.5.5
+samtools 1.25
+macs3 3.1.0
+bamCoverage 3.5.6
+Génome : hg38 UCSC, index GRCh38_noalt_as
+Annotation : GENCODE v50, blacklist ENCODE v2
