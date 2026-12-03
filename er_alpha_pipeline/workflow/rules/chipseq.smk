@@ -125,3 +125,125 @@ rule filtrage :
 		samtools view -b -q {params.mapq} -F 2308 -@ {threads} -o {output.bam} {input} > {log.bam} 2>&1
 		samtools index -@ {threads} {output.bam} {output.bai} > {log.bai} 2>&1
 		"""
+
+def ctrl_files(wc):
+    c = SAMPLES.loc[wc.sample, "input_associe"]
+    return [] if c == "-" else [f"results/chipseq/filtrage/{c}.bam",
+                                f"results/chipseq/filtrage/{c}.bam.bai"]
+
+def ctrl_arg(wc):
+    c = SAMPLES.loc[wc.sample, "input_associe"]
+    return "" if c == "-" else f"-c results/chipseq/filtrage/{c}.bam"
+
+
+rule peak_calling:
+    input:
+        bam="results/chipseq/filtrage/{sample}.bam",
+        bai="results/chipseq/filtrage/{sample}.bam.bai",
+        ctrl=ctrl_files
+
+    output:
+        "results/chipseq/peak_calling/{sample}_peaks.narrowPeak"
+
+    params:
+        c=ctrl_arg,
+        q=config["macs_q"]            # 0.01
+
+    log: "logs/chipseq/peak_calling/{sample}_peaks.log"
+
+    conda: "../envs/chipseq.yaml"
+
+    shell:
+        """
+        macs3 callpeak -t {input.bam} {params.c} -f BAM -g hs -n {wildcards.sample} \
+            -q {params.q} --outdir results/chipseq/peak_calling/ > {log} 2>&1
+        """
+
+rule blacklist_filter:
+    input:
+        peaks="results/chipseq/peak_calling/{sample}_peaks.narrowPeak",
+        bl=config["blacklist"]
+
+    output: "results/chipseq/peaks/{sample}_peaks.filtered.bed"
+
+    log: "logs/chipseq/peaks/{sample}_blacklist.log"
+
+    conda: "../envs/chipseq.yaml"
+
+    shell: "bedtools intersect -v -a {input.peaks} -b {input.bl} > {output} 2> {log}"
+
+rule genes_bed:
+    input: config["gtf"]
+
+    output: "resources/genes.bed"
+
+    conda: "../envs/chipseq.yaml"
+
+    shell:
+        """
+        awk 'BEGIN{{OFS="\\t"}} $3=="gene" {{
+            match($0,/gene_name "[^"]+"/); n=substr($0,RSTART+11,RLENGTH-12);
+            print $1,$4-1,$5,n,".",$7 }}' {input} | sort -k1,1 -k2,2n > {output}
+        """
+
+rule nearest_gene:
+    input:
+        peaks="results/chipseq/peaks/{sample}_peaks.filtered.bed",
+        genes="resources/genes.bed"
+
+    output: "results/chipseq/annotation/{sample}_peaks_nearest_gene.tsv"
+
+    log: "logs/chipseq/annotation/{sample}_closest.log"
+
+    conda: "../envs/chipseq.yaml"
+
+    shell:
+        """
+        sort -k1,1 -k2,2n {input.peaks} \
+          | bedtools closest -a - -b {input.genes} -d -t first > {output} 2> {log}
+        """
+
+rule bigwig:
+    input:
+        bam="results/chipseq/filtrage/{sample}.bam",
+        bai="results/chipseq/filtrage/{sample}.bam.bai"
+
+    output: "results/chipseq/bigwig/{sample}.bw"
+
+    threads: 4
+
+    log: "logs/chipseq/bigwig/{sample}.log"
+
+    conda: "../envs/chipseq.yaml"
+
+    shell:
+        """
+        bamCoverage -b {input.bam} -o {output} --binSize 50 \
+            --normalizeUsing CPM --extendReads 200 -p {threads} > {log} 2>&1
+        """
+
+rule frip:
+    input:
+        bam="results/chipseq/filtrage/{sample}.bam",
+        peaks="results/chipseq/peaks/{sample}_peaks.filtered.bed"
+
+    output: "results/chipseq/qc/frip/{sample}_frip.txt"
+
+    conda: "../envs/chipseq.yaml"
+
+    shell:
+        """
+        IN=$(samtools view -c -L {input.peaks} {input.bam})
+        TOT=$(samtools view -c {input.bam})
+        echo "{wildcards.sample} $IN $TOT" \
+          | awk '{{printf "%s\\t%d\\t%d\\t%.2f\\n",$1,$2,$3,100*$2/$3}}' > {output}
+        """
+
+rule flagstat:
+    input: "results/chipseq/filtrage/{sample}.bam"
+
+    output: "results/chipseq/qc/samtools/{sample}.flagstat.txt"
+
+    conda: "../envs/chipseq.yaml"
+	
+    shell: "samtools flagstat {input} > {output}"

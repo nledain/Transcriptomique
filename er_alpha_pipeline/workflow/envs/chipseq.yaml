@@ -1,4 +1,4 @@
-name: chipseq
+nname: chipseq
 channels:
   - conda-forge
   - bioconda
