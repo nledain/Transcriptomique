@@ -12,3 +12,27 @@ exclure: []
 
 mapq : 30
 macs_q :  0.01
+
+
+
+grn:
+
+  #Data au format 10X Genomics
+  matrice: "data/matrix.mtx.gz"
+  features: "data/features.tsv.gz"
+  barcodes: "data/barcodes.tsv.gz"
+  Tfs: "data/Homo_sapiens_TF.txt"
+
+  # paaramètres qc
+   min_genes: 200
+   max_genes: 6000
+   max_pct_mt: 15.0
+   min_cells: 10
+   n_top_genes: 3000
+
+  # paramètres genie3:
+ 
+   n_estimators: 100
+   max_features: "sqrt"
+   random_state: 42
+   threads: 6

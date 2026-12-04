@@ -1,13 +1,84 @@
+name: grn
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pandas
+  - scipy
+  - matplotlib
+  - seaborn
+  - scanpy
+  - anndata
+  - networkx
+  - pip
+  - time
+  - pip:
+      - grenadine
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 channels:
   - conda-forge
   - bioconda
 dependencies:
   - python=3.10
+  - pip
   - pyscenic
   - arboreto
   - ctxcore
   - pandas
   - numpy
+  - scikit-learn
+  - joblib
   - networkx
   - matplotlib
   - seaborn
+  - pip:
+      - grenadine
