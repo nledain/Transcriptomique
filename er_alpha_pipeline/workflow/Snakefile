@@ -1,0 +1,17 @@
+import pandas as pd
+
+configfile: "config/config.yaml"
+
+SAMPLES = pd.read_csv(config["samples"], sep="\t").set_index("sample", drop=False)
+CHIP = SAMPLES[SAMPLES["input_associe"] != "-"].index.tolist()
+
+include: "rules/chipseq.smk"
+
+rule all:
+    input:
+        "results/chipseq/qc/multiqc/multiqc.html",
+        expand("results/chipseq/annotation/{sample}_peaks_nearest_gene.tsv", sample=CHIP),
+        expand("results/chipseq/qc/frip/{sample}_frip.txt", sample=CHIP),
+        expand("results/chipseq/bigwig/{sample}.bw", sample=SAMPLES.index)
+
+        
