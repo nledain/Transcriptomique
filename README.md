@@ -57,14 +57,14 @@
 ### Méthode
 
 | Étape | Outil | Version |
-|---|---|---|---|
-| Contrôle qualité | fastqc | | |
-| Trimming | fastp | | |
-| Alignement | bowtie2 | | |
-| Filtrage | samtools | | |
-| Appel de pics | macs3 | | |
-| Blacklist | bedtools | | |
-| Annotation | nearest_gene | | |
+|---|---|---|
+| Contrôle qualité | fastqc | | 
+| Trimming | fastp | | 
+| Alignement | bowtie2 | |
+| Filtrage | samtools | |
+| Appel de pics | macs3 | |
+| Blacklist | bedtools | |
+| Annotation | nearest_gene | |
 
 ### Limites
 
