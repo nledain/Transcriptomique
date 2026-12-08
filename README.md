@@ -23,9 +23,8 @@
 ### Données utilisées
 
 | Jeu de données | Type | Accession | Conditions | Réplicats |
-|GSE104872|Bulk RNAseq|Illumina HiSeq 4000, single-end 50 pb|OHT 100 nM à 2 h, 6 h et 24 h ; véhicule (éthanol) 24 h|6|
-| | | | | |
-
+|---|---|---|---|---|
+| GSE104872 | Bulk RNAseq | Illumina HiSeq 4000, single-end 50 pb | OHT 100 nM à 2 h, 6 h et 24 h ; véhicule (éthanol) 24 h | 6 |
 ### Vue d'ensemble de l'analyse
 
 ---
