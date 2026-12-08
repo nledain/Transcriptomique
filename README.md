@@ -1,8 +1,8 @@
-# Titre du projet
+# Caractérisation de biomarqueurs oncologiques pour les caners du sein ER+.
 
-> Caractérisation des gènes régulés directements et indirectements par ER_alpha. Ugo Lessire, Adil Dekari, Thiago Pedro-Leray, Ledain Nael.
+> Groupe 6 : Ugo Lessire, Adil Dekari, Thiago Pedro-Leray, Ledain Nael.
 
-## Table des matières
+## Table des matières : 
 
 1. [Introduction](#introduction)
 2. [Bulk RNA-seq](#bulk-rna-seq)
@@ -13,14 +13,13 @@
 
 ---
 
-## Introduction
+## Introduction et contexte biologique : 
 
-> À remplir.
-
-### Contexte biologique
+> La protéine ER_alpha est un facteur de transcription sensible aux oestrogènes. Il est notamment reconnu comme moteur des cancers luminaux (sensibles aux oestrogènes)et ce type de cancer est majoritairement traité au tamoxifène qui bloque l'activité transcriptionnelle de ER_alpha.
 
 ### Question de recherche
 
+> Quels gènes sont des cibles directs ou indirects de ER_alpha parmi les gènes dont l'expression changent sous tamoxifène ?
 ### Données utilisées
 
 | Jeu de données | Type | Accession | Conditions | Réplicats |
