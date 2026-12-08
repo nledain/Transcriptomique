@@ -173,31 +173,6 @@ rule multiqc:
         ### multiqc -f (force overwrite) --no-data-dir (ne pas créer de dossier data) -o (dossier de sortie) -n (nom du fichier html de sortie) (dossier entré)
 
 
-##CONFIG POUR CHIPSEQ##
-# Chemins relatifs à la racine du projet /Er_alpha_pipeline/
-samples: "config/samples_chipseq.tsv"
-fastq_dir: "data"
-bowtie2_index: resources/index/bowtie2/bwt  # préfixe, sans .1.bt2, .2.bt2, et tout 
-blacklist: resources/reference/toy_blacklist.bed
-gtf: resources/reference/toy.gtf
-genome_fasta: resources/toy_genome.fa   
-
-# A modifier après lecture du rapport MultiQC
-trimming: false
-exclure: []
-
-build_index: true 
-mapq : 30
-
-#mapq : donne la limite de qualité tolérée
-macs_q :  0.01
-#macs_q : seuil de significativité pour la p-value
-
-macs_gsize: 200000
-#macs_gsize : taille du génome pour MACS3
-macs_extra: "--nomodel --extsize 200"
-#macs_extra : paramètre qui défini la taille des fragments
-
 ##Peak calling MACS3
 rule peak_calling:
     input:
