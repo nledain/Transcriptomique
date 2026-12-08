@@ -56,7 +56,7 @@
 
 ### Méthode
 
-| Étape | Outil | Version | Paramètres |
+| Étape | Outil | Version |
 |---|---|---|---|
 | Contrôle qualité | fastqc | | |
 | Trimming | fastp | | |
@@ -86,12 +86,12 @@
 
 ---
 
-## Structure du dépôt
+## Structure du snakemake
 
 ```
 .
-├── config/      # paramètres et tables d'échantillons
-├── data/        # FASTQ (non versionnés)
+├── config/      # paramètres (config.yaml) et tables d'échantillons(sample.tsv)
+├── data/        # FASTQ
 ├── logs/        # journaux des règles
 ├── resources/   # génome, index, annotation, blacklist
 ├── results/     # sorties du pipeline
