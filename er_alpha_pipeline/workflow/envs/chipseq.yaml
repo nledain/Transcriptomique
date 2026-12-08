@@ -6,3 +6,7 @@ dependencies:
   - bowtie2
   - samtools
   - MACS3
+  - fastp
+  - deeptools
+  - bedtools
+

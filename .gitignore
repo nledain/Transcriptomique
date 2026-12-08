@@ -1,1 +1,22 @@
-#Fichiers liés au projet mais non nécessaire au code
+.snakemake/
+**/.snakemake/
+*.bam
+*.bai
+*.bw
+*.bdg
+*.bt2
+*.fastq.gz
+*.fa
+*.gtf
+
+er_alpha_pipeline/results/**
+!er_alpha_pipeline/results/**/
+!er_alpha_pipeline/results/**/.gitkeep
+er_alpha_pipeline/logs/**
+!er_alpha_pipeline/logs/**/
+!er_alpha_pipeline/logs/**/.gitkeep
+er_alpha_pipeline/data/*
+!er_alpha_pipeline/data/.gitkeep
+er_alpha_pipeline/resources/**
+!er_alpha_pipeline/resources/**/
+!er_alpha_pipeline/resources/**/.gitkeep

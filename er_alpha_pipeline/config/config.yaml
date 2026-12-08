@@ -5,14 +5,18 @@ fastq_dir: "data"
 bowtie2_index: resources/index/bowtie2/bwt  # prÃ©fixe, sans .1.bt2, .2.bt2, et tout 
 blacklist: resources/reference/toy_blacklist.bed
 gtf: resources/reference/toy.gtf
+genome_fasta: resources/toy_genome.fa   
 
 # A modifier aprÃ¨s lecture du rapport MultiQC
 trimming: false
 exclure: []
 
+build_index: true 
 mapq : 30
 macs_q :  0.01
 
+macs_gsize: 200000
+macs_extra: "--nomodel --extsize 200"
 
 
 grn:
@@ -23,14 +27,14 @@ grn:
   barcodes: "data/barcodes.tsv.gz"
   Tfs: "data/Homo_sapiens_TF.txt"
 
-  # paaramètres qc
+  # paaramï¿½tres qc
    min_genes: 200
    max_genes: 6000
    max_pct_mt: 15.0
    min_cells: 10
    n_top_genes: 3000
 
-  # paramètres genie3:
+  # paramï¿½tres genie3:
  
    n_estimators: 100
    max_features: "sqrt"

@@ -1,17 +1,31 @@
+##POUR CHIP
+
 import pandas as pd
 
 configfile: "config/config.yaml"
 
 SAMPLES = pd.read_csv(config["samples"], sep="\t").set_index("sample", drop=False)
 CHIP = SAMPLES[SAMPLES["input_associe"] != "-"].index.tolist()
+ALL = SAMPLES.index.tolist()
+
+wildcard_constraints:
+    sample="[^/.]+",
+    stage="bowtie2|filtrage"
 
 include: "rules/chipseq.smk"
+
+PLOTS = (
+    expand("results/chipseq/plots/{sample}_{kind}",
+           sample=CHIP, kind=["fingerprint.png", "profile.png", "heatmap.png"])
+    if config.get("run_plots", True) else []
+)
 
 rule all:
     input:
         "results/chipseq/qc/multiqc/multiqc.html",
         expand("results/chipseq/annotation/{sample}_peaks_nearest_gene.tsv", sample=CHIP),
         expand("results/chipseq/qc/frip/{sample}_frip.txt", sample=CHIP),
-        expand("results/chipseq/bigwig/{sample}.bw", sample=SAMPLES.index)
-
-        
+        expand("results/chipseq/motifs/{sample}_summits200.fa", sample=CHIP),
+        expand("results/chipseq/qc/samtools/{sample}.idxstats.txt", sample=ALL),
+        expand("results/chipseq/bigwig/{sample}.bw", sample=ALL),
+        PLOTS

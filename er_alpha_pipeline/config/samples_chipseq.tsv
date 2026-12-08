@@ -1,3 +1,5 @@
-sample	etude	ligand	type	replicat	input_associe	fastq
-ER_E2_r1	test	E2	IP	1	INPUT_pool	IP_E2.fastq.gz
-INPUT_pool	test	aucun	input	1	-	INPUT.fastq.gz
+sample	fastq	input_associe
+ER_E2_r1	IP_E2.fastq.gz	INPUT_pool
+ER_TAM_r1	IP_TAM.fastq.gz	INPUT_pool
+ER_VEH_r1	IP_VEH.fastq.gz	INPUT_pool
+INPUT_pool	INPUT.fastq.gz	-
