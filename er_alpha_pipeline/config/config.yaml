@@ -22,21 +22,23 @@ macs_extra: "--nomodel --extsize 200"
 grn:
 
   #Data au format 10X Genomics
-  matrice: "data/matrix.mtx.gz"
-  features: "data/features.tsv.gz"
-  barcodes: "data/barcodes.tsv.gz"
-  Tfs: "data/Homo_sapiens_TF.txt"
+  matrice: "data/grn/GSM6031243_matrix.mtx.gz"
+  features: "data/grn/GSM6031243_features.tsv.gz"
+  barcodes: "data/grn/GSM6031243_barcodes.tsv.gz"
+  Tfs: "data/grn/Homo_sapiens_TF.txt"
 
-  # paaram�tres qc
-   min_genes: 200
-   max_genes: 6000
-   max_pct_mt: 15.0
-   min_cells: 10
-   n_top_genes: 3000
+  # parametres qc
+  min_genes: 2000
+  max_genes: 7000
+  min_exp : 10000
+  max_exp : 50000
+  max_pct_mt: 15.0
+  min_cells_par_gene: 3
+  n_top_genes: 2500
 
-  # param�tres genie3:
+  # parametres genie3:
  
-   n_estimators: 100
-   max_features: "sqrt"
-   random_state: 42
-   threads: 6
+  n_estimators: 100
+  max_features: "sqrt"
+  random_seed: 42
+  threads: 6

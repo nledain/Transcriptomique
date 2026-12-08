@@ -14,6 +14,7 @@ wildcard_constraints:
 
 include: "rules/chipseq.smk"
 
+
 PLOTS = (
     expand("results/chipseq/plots/{sample}_{kind}",
            sample=CHIP, kind=["fingerprint.png", "profile.png", "heatmap.png"])
