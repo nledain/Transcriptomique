@@ -15,7 +15,7 @@
 
 ## Introduction et contexte biologique : 
 
-> La protéine ER_alpha est un facteur de transcription sensible aux oestrogènes. Il est notamment reconnu comme moteur des cancers luminaux (sensibles aux oestrogènes)et ce type de cancer est majoritairement traité au tamoxifène qui bloque l'activité transcriptionnelle de ER_alpha.
+> La protéine ER_alpha est un facteur de transcription sensible aux oestrogènes. Il est notamment reconnu comme moteur des cancers luminaux (sensibles aux oestrogènes) et ce type de cancer est majoritairement traité au tamoxifène qui est connu pour bloquer l'activité transcriptionnelle de ER_alpha.
 
 ### Question de recherche
 
@@ -23,7 +23,7 @@
 ### Données utilisées
 
 | Jeu de données | Type | Accession | Conditions | Réplicats |
-|---|---|---|---|---|
+|GSE104872|Bulk RNAseq|Illumina HiSeq 4000, single-end 50 pb|OHT 100 nM à 2 h, 6 h et 24 h ; véhicule (éthanol) 24 h|6|
 | | | | | |
 
 ### Vue d'ensemble de l'analyse
