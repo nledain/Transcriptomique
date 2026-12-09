@@ -29,10 +29,21 @@ rule all:
         expand("results/chipseq/motifs/{sample}_summits200.fa", sample=CHIP),
         expand("results/chipseq/qc/samtools/{sample}.idxstats.txt", sample=ALL),
         expand("results/chipseq/bigwig/{sample}.bw", sample=ALL),
-        PLOTS
+        PLOTS,
 
         #RnaSeq
-        "results/rnaseq/stat_alignement/multiqc_rnaseq_fastqc.html",
-        "results/rnaseq/stat_alignement/multiqc_alignement.html",
+        "results/rnaseq/multiqc/multiqc_rnaseq_fastqc.html",
+        "results/rnaseq/multiqc/multiqc_alignement.html",
         expand("results/rnaseq/deseq2/volcano_{group}.png", group=groupes_exp),
-        expand("results/rnaseq/deseq2/{group}_vs_vehicule_filtered.csv", group=groupes_exp)
+        expand("results/rnaseq/deseq2/{group}_vs_vehicule_filtered.csv", group=groupes_exp),
+        
+        #GRN 
+        "results/grn/violin_plots_grn_qc.png",
+        "results/grn/df_final.csv",
+        "results/grn/tfs_triees.csv",
+        "results/grn/violin_plots_qc_post_filtrage.png",
+        "results/grn/ranking_genie3.csv",
+        "results/grn/carte_regulation_ESR1.png",
+        "results/grn/courbe_scores_ESR1.png",
+        "results/grn/courbe_scores_ESR1_top150.png",
+        "results/grn/liens_ESR1_cytoscape.csv"
