@@ -13,7 +13,7 @@ wildcard_constraints:
     stage="bowtie2|filtrage"
 
 include: "rules/chipseq.smk"
-
+include: "rules/grn.smk"
 
 PLOTS = (
     expand("results/chipseq/plots/{sample}_{kind}",

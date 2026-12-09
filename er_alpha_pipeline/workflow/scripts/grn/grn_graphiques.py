@@ -16,7 +16,7 @@ def tracer_carte_esr1(
     tfs_presents,
     top_n_esr1=20,
     top_n_relais=3,
-    fichier_sortie="carte_regulation_ESR1.png"
+    fichier_sortie=snakemake.output.carte_regulation
 ):
     # 1. Liens niveau 1 : meilleures cibles d'ESR1
     liens_n1 = (
@@ -122,15 +122,15 @@ def tracer_carte_esr1(
     plt.axis("off")
     plt.tight_layout()
     plt.savefig(fichier_sortie, dpi=300)
-    plt.show()
+
 
     # Export avec colonne "type_lien" pour Cytoscape
     tous_liens["type_lien"] = tous_liens["TF"].apply(lambda tf: "direct_ESR1" if tf == "ESR1" else "indirect_relais")
-    tous_liens.to_csv("liens_ESR1_cytoscape.csv", index=False)
+    tous_liens.to_csv(snakemake.output.liens, index=False)
     print(f"FT relais détectés dans le top {top_n_esr1} : {tfs_relais}")
 
 
-def tracer_courbe_scores_esr1(ranking, top_n=20, max_genes=None):
+def tracer_courbe_scores_esr1(ranking,fichier_sortie, top_n=20, max_genes=None,):
     # 1. Filtrer les cibles d'ESR1 et trier du score le plus fort au plus faible
     esr1 = ranking[ranking["TF"] == "ESR1"].sort_values("score", ascending=False).reset_index(drop=True)
     
@@ -153,19 +153,19 @@ def tracer_courbe_scores_esr1(ranking, top_n=20, max_genes=None):
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.savefig("courbe_scores_ESR1.png", dpi=300)
-    plt.show()
+    plt.savefig(fichier_sortie, dpi=300)
+
     
     
 # --- Appel ---
-ranking = pd.read_csv("data/ranking_genie3.csv")
-tfs_triees = list(pd.read_csv("data/tfs_triees.csv")["TF"])
+ranking = pd.read_csv(snakemake.input.ranking)
+tfs_triees = list(pd.read_csv(snakemake.input.tfs_triees)["TF"])
 tracer_carte_esr1(ranking, tfs_triees, top_n_esr1=20, top_n_relais=3)
 
 
 # --- Appels ---
 # Vue globale (tous les gènes)
-tracer_courbe_scores_esr1(ranking, top_n=20)
+tracer_courbe_scores_esr1(ranking,snakemake.output.courbe, top_n=20)
 
 # Vue zoomée sur les 150 premiers gènes (souvent plus lisible pour voir la cassure)
-tracer_courbe_scores_esr1(ranking, top_n=20, max_genes=150)
+tracer_courbe_scores_esr1(ranking,snakemake.output.zoom, top_n=20, max_genes=150)

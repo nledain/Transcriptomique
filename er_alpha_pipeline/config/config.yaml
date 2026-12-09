@@ -1,4 +1,3 @@
-<<<<<< Updated upstream
 ##CONFIG POUR CHIPSEQ##
 # Chemins relatifs à la racine du projet /Er_alpha_pipeline/
 samples: "config/samples_chipseq.tsv"
@@ -18,7 +17,6 @@ macs_q :  0.01
 
 macs_gsize: 200000
 macs_extra: "--nomodel --extsize 200"
-
 
 grn:
 
@@ -43,7 +41,7 @@ grn:
   max_features: "sqrt"
   random_seed: 42
   threads: 6
-=======
+
 rnaseq:
 #enabled: s'il faut faire du trimming sur les fastq (a partir du rapport multiqc)
 #[samples], la liste des samples sur lesquels il faut faire du trimming, s'il faut en faire
