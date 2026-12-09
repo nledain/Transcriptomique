@@ -89,25 +89,25 @@
 
 ## GRN
 
-> La méthode consiste à étudier les interactions entre facteurs de transcription et gènes.un inférence statistiques est alors réalisé afin de prédire ces interactions.
+> La méthode consiste à étudier les interactions entre facteurs de transcription et gènes.un inférence statistiques est alors réalisé afin de prédire ces interactions.Ici, linférence est réalisé avec des données d'expression single-cell par la méthode GENIE3.
 
 ### Objectif
-L'objectif est de fournir une première approche stochastique afin de trouver de potentielles candidats régulé par l'ajout de Tamoxifène.
+L'objectif est de fournir une première approche stochastique afin de proposer des gènes candidats régulés par  dans un contexte de cellules exposé à E2.
 ### Données d'entrée
-|reference|noms|Condition|
+|reference|fichiers|Condition|
 |-|-|-|
 |GSM6031243|GSM6031243_matrix.mtx.gz|E2 10nM|
 |GSM6031243|GSM6031243_features.tsv.gz|E2 10nM|
 |GSM6031243|GSM6031243_barcodes.tsv.gz|E2 10nM|
 |AnimalTFDB4|Homo_sapiens_TF.txt||
-|AnimalTFDB4|Homo_sapiens_TF.txt||
 ### Méthode
-|Etape|Outil|
+|Etape|Détail|
 |-|-|
-|plot|python|
-|Preprocessing|python|
-|Inférence|python-Genie3 (via Grenadine)|
-|graphiques de résultats|python|
+|plot|Violin plots (gènes par cellules, UMI par cellules, pourcentage mitochondrial)|
+|Preprocessing|Filtrage et normalisation du dataframe|
+|Inférence|Genie3 (forêts aléatoire) via Grenadine|
+|graphiques de résultats||
+
 ### Limites
 concernant le jeu de données: 
 -Le jeu de contien qu'un seul réplicat.
@@ -116,6 +116,8 @@ concernant la méthode d'inférence:
 -Montre un score de co-expression et non une régulation avéré.
 -Ne permet pas de donner le type de régulation (activation ou répression)
 -Ne donne aucune information sur les motifs de régulation
+
+### Indications
 
 
 
