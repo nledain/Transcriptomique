@@ -110,12 +110,12 @@ L'objectif est de fournir une première approche stochastique afin de proposer d
 
 ### Limites
 concernant le jeu de données: 
--Le jeu de contien qu'un seul réplicat.
+-Le jeu de contient qu'un seul réplicat.
 -Pas de test avec une réponse au tamoxifène.
 concernant la méthode d'inférence:
--Montre un score de co-expression et non une régulation avéré.
--Ne permet pas de donner le type de régulation (activation ou répression)
--Ne donne aucune information sur les motifs de régulation
+-Montre un score de co-expression et non une régulation avérée.
+-Ne permet pas de donner le type de régulation (activation ou répression).
+-Ne donne aucune information sur les motifs de régulation.
 
 ### Indications
 
