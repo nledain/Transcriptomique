@@ -92,7 +92,7 @@
 > La méthode consiste à étudier les interactions entre facteurs de transcription et gènes.un inférence statistiques est alors réalisé afin de prédire ces interactions.
 
 ### Objectif
-L'objectif est de fournir une première approche statistiques afin de trouver de potentielles candidats régulé par l'ajout de Tamoxifène.
+L'objectif est de fournir une première approche stochastique afin de trouver de potentielles candidats régulé par l'ajout de Tamoxifène.
 ### Données d'entrée
 |reference|noms|Condition|
 |-|-|-|
@@ -104,15 +104,21 @@ L'objectif est de fournir une première approche statistiques afin de trouver de
 ### Méthode
 |Etape|Outil|
 |-|-|
-|Contrôle qualité|fastqc/multiqc|
-|Preprocessing|fastp|
-|Alignement/Indexation|Hisat2|
-|Statistiques alignement|Samtools|
-|Quantification|FeatureCounts|
-|Analyse statistique|DESeq2|
+|plot|python|
+|Preprocessing|python|
+|Inférence|python-Genie3 (via Grenadine)|
+|graphiques de résultats|python|
 ### Limites
+concernant le jeu de données: 
+-Le jeu de contien qu'un seul réplicat.
+-Pas de test avec une réponse au tamoxifène.
+concernant la méthode d'inférence:
+-Montre un score de co-expression et non une régulation avéré.
+-Ne permet pas de donner le type de régulation (activation ou répression)
+-Ne donne aucune information sur les motifs de régulation
 
----
+
+
 
 ## Structure du snakemake
 
