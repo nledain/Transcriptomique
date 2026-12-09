@@ -83,7 +83,7 @@ rule rnaseq_multiqc:
     threads: 1
     shell:
         """
-        multiqc -f --no-data-dir -o {params.chemin} -n multiqc_rnaseq.html {input} > {log} 2>&1
+        multiqc -f --no-data-dir -o {params.chemin} -n multiqc_rnaseq_fastqc.html {input} > {log} 2>&1
         """
 
 #fait un trimming selon le choix de l'utilisateur (dans config.yaml), apres analyse du multiqc
@@ -226,7 +226,7 @@ rule multiqc_alignement:
     output:
         html="results/rnaseq/multiqc/multiqc_alignement.html"
     params:
-        chemin="results/rnaseq/stat_alignement/"
+        chemin="results/rnaseq/multiqc/"
     log:
         "logs/rnaseq/stat_alignement/multiqc_alignement.log"
     conda:

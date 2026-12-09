@@ -19,7 +19,7 @@ sample_names=[os.path.basename(col).replace(".sorted.bam","") for col in count_c
 
 
 #la matrice
-with open(snakemake.output.matrix, "w", newline="") as f:
+with open(snakemake.output.matrice, "w", newline="") as f:
 	#on ecrit en tsv dans f
 	writer=csv.writer(f, delimiter="\t")
 	#fait la ligne d'en-tete, 1:id des genes, 2:+:noms des samples
