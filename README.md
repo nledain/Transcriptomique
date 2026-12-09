@@ -89,14 +89,27 @@
 
 ## GRN
 
-> À remplir.
+> La méthode consiste à étudier les interactions entre facteurs de transcription et gènes.un inférence statistiques est alors réalisé afin de prédire ces interactions.
 
 ### Objectif
-
+L'objectif est de fournir une première approche statistiques afin de trouver de potentielles candidats régulé par l'ajout de Tamoxifène.
 ### Données d'entrée
-
+|reference|noms|Condition|
+|-|-|-|
+|GSM6031243|GSM6031243_matrix.mtx.gz|E2 10nM|
+|GSM6031243|GSM6031243_features.tsv.gz|E2 10nM|
+|GSM6031243|GSM6031243_barcodes.tsv.gz|E2 10nM|
+|AnimalTFDB4|Homo_sapiens_TF.txt||
+|AnimalTFDB4|Homo_sapiens_TF.txt||
 ### Méthode
-
+|Etape|Outil|
+|-|-|
+|Contrôle qualité|fastqc/multiqc|
+|Preprocessing|fastp|
+|Alignement/Indexation|Hisat2|
+|Statistiques alignement|Samtools|
+|Quantification|FeatureCounts|
+|Analyse statistique|DESeq2|
 ### Limites
 
 ---
