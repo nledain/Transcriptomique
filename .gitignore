@@ -20,3 +20,4 @@ er_alpha_pipeline/data/*
 er_alpha_pipeline/resources/**
 !er_alpha_pipeline/resources/**/
 !er_alpha_pipeline/resources/**/.gitkeep
+GRN_resultats/ranking_genie3.csv

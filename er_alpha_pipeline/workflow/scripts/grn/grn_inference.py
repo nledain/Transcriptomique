@@ -21,10 +21,10 @@ scores = score_links(
     gene_expression_matrix=df_final,
     score_predictor=GENIE3,
     tf_list=tfs_triees,
-    tg_list=df_final.index[:10], #TEST A ENLEVER AVANT DE RENDRE
     n_estimators=snakemake.params.n_estimators,
     n_jobs=snakemake.threads,
-    random_state= snakemake.params.random_seed
+    random_state= snakemake.params.random_seed,
+    max_features = snakemake.params.max_features
 )
 
 ranking = rank_GRN(scores)

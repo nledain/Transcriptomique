@@ -13,8 +13,8 @@ wildcard_constraints:
     stage="bowtie2|filtrage"
 
 include: "rules/chipseq.smk"
+include: "rules/grn.smk"
 include: "rules/rnaseq.smk"
-
 PLOTS = (
     expand("results/chipseq/plots/{sample}_{kind}",
            sample=CHIP, kind=["fingerprint.png", "profile.png", "heatmap.png"])

@@ -19,7 +19,7 @@ rule grn_preprocessing:
         features = config["grn"]["features"],
         barcodes = config["grn"]["barcodes"],
         tfs = config["grn"]["Tfs"],
-        qc_plot = rules.grn_qc.output.grn_qc_plot
+        qc_plot = rules.grn_qc.output.grn_qc_plot #utile pour créer la dépendance : obligation d'un controle qualité avant.
     output:
         df_final = "results/grn/df_final.csv",
         tfs_triees = "results/grn/tfs_triees.csv",
@@ -50,10 +50,27 @@ rule grn_inference:
     conda:
         "../envs/grn.yaml"
     params:
-       n_estimators = config["grn"]["n_estimators"],
-       max_features= config["grn"]["max_features"],
-       random_seed = config["grn"]["random_seed"],
+        n_estimators = config["grn"]["n_estimators"],
+        max_features= config["grn"]["max_features"],
+        random_seed = config["grn"]["random_seed"],
     threads:
         config["grn"]["threads"]
     script:
         "../scripts/grn/grn_inference.py"
+
+rule grn_graphiques:
+    input:
+        ranking = rules.grn_inference.output.ranking,
+        tfs_triees = rules.grn_preprocessing.output.tfs_triees
+    output:
+        carte_regulation = "results/grn/carte_regulation_ESR1.png",
+        courbe = "results/grn/courbe_scores_ESR1.png",
+        zoom = "results/grn/courbe_scores_ESR1_top150.png",
+        liens = "results/grn/liens_ESR1_cytoscape.csv"
+
+    log:
+        "logs/grn/grn_graphiques.log"
+    conda:
+        "../envs/grn.yaml"
+    script:
+        "../scripts/grn/grn_graphiques.py"

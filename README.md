@@ -71,15 +71,15 @@
 
 ### Méthode
 
-| Étape | Outil | Version |
-|---|---|---|
-| Contrôle qualité | fastqc | | 
-| Trimming | fastp | | 
-| Alignement | bowtie2 | |
-| Filtrage | samtools | |
-| Appel de pics | macs3 | |
-| Blacklist | bedtools | |
-| Annotation | nearest_gene | |
+| Étape | Outil |
+|---|---|
+| Contrôle qualité | fastqc |
+| Trimming | fastp |
+| Alignement | bowtie2 |
+| Filtrage | samtools |
+| Appel de pics | macs3 |
+| Blacklist | bedtools |
+| Annotation | nearest_gene |
 
 ### Limites
 
@@ -89,17 +89,38 @@
 
 ## GRN
 
-> À remplir.
+> La méthode consiste à étudier les interactions entre facteurs de transcription et gènes.un inférence statistiques est alors réalisé afin de prédire ces interactions.Ici, linférence est réalisé avec des données d'expression single-cell par la méthode GENIE3.
 
 ### Objectif
-
+L'objectif est de fournir une première approche stochastique afin de proposer des gènes candidats régulés par  dans un contexte de cellules exposé à E2.
 ### Données d'entrée
-
+|reference|fichiers|Condition|
+|-|-|-|
+|GSM6031243|GSM6031243_matrix.mtx.gz|E2 10nM|
+|GSM6031243|GSM6031243_features.tsv.gz|E2 10nM|
+|GSM6031243|GSM6031243_barcodes.tsv.gz|E2 10nM|
+|AnimalTFDB4|Homo_sapiens_TF.txt||
 ### Méthode
+|Etape|Détail|
+|-|-|
+|plot|Violin plots (gènes par cellules, UMI par cellules, pourcentage mitochondrial)|
+|Preprocessing|Filtrage et normalisation du dataframe|
+|Inférence|Genie3 (forêts aléatoire) via Grenadine|
+|graphiques de résultats||
 
 ### Limites
+concernant le jeu de données: 
+-Le jeu de contient qu'un seul réplicat.
+-Pas de test avec une réponse au tamoxifène.
+concernant la méthode d'inférence:
+-Montre un score de co-expression et non une régulation avérée.
+-Ne permet pas de donner le type de régulation (activation ou répression).
+-Ne donne aucune information sur les motifs de régulation.
 
----
+### Indications
+
+
+
 
 ## Structure du snakemake
 
@@ -113,3 +134,5 @@
 ├── scripts/     # scripts d'analyse
 └── workflow/    # Snakefile, règles et environnements
 ```
+
+
