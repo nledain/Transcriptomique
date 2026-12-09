@@ -1,0 +1,53 @@
+
+name: r_analysis
+
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  # R
+  - r-base
+  - r-biocmanager
+
+  # Analyse differencielle
+  - bioconductor-deseq2
+  - bioconductor-edger
+  - bioconductor-limma
+  - bioconductor-apeglm
+  - r-ashr
+
+  # Normalisation et analyses complementaires
+  - bioconductor-vsn
+  - bioconductor-sva
+  - bioconductor-tximport
+
+  # Visualisation
+  - r-ggplot2
+  - r-pheatmap
+  - bioconductor-complexheatmap
+  - bioconductor-enhancedvolcano
+  - r-ggrepel
+  - r-rcolorbrewer
+  - r-patchwork
+  - r-cowplot
+
+  # Analyse fonctionnelle et enrichissement
+  - bioconductor-clusterprofiler
+  - bioconductor-enrichplot
+  - bioconductor-fgsea
+  - bioconductor-org.hs.eg.db
+  - bioconductor-annotationdbi
+  - bioconductor-biomart
+
+  # Manipulation des donnees
+  - r-tidyverse
+  - r-data.table
+  - r-readxl
+  - r-openxlsx
+  - r-stringr
+
+  # Utilitaires
+  - r-irkernel
+  - r-optparse
