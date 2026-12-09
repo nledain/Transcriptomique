@@ -1,4 +1,4 @@
-# Caractérisation de biomarqueurs oncologiques pour les caners du sein ER+.
+# Caractérisation de biomarqueurs oncologiques pour les cancers du sein ER+.
 
 > Groupe 6 : Ugo Lessire, Adil Dekari, Thiago Pedro-Leray, Ledain Nael.
 
