@@ -1,0 +1,24 @@
+name: /home/data/biosciences/envs/transcripto-ngs
+channels:
+  - defaults
+dependencies:
+  - bedtools
+  - bowtie2
+  - deeptools
+  - fastp
+  - fastqc
+  - hisat2
+  - homer
+  - macs3
+  - matplotlib
+  - meme
+  - multiqc
+  - pandas
+  - picard
+  - pigz
+  - python=3.12
+  - samtools
+  - seqtk
+  - snakemake[version='>=9']
+  - subread
+prefix: /home/data/biosciences/envs/transcripto-ngs
