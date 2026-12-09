@@ -84,7 +84,7 @@ rule fastqc:
                 chemin="results/rnaseq/fastqc/chemin_{sample}"
         threads: 2
         conda:
-                "workflow/envs/rnaseq.yaml"
+                "../envs/rnaseq.yaml"
         shell:
                 """
 		rm -rf {params.chemin}
@@ -105,7 +105,7 @@ rule multiqc:
 	params:
 		chemin="results/rnaseq/multiqc/"
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	threads: 1
 	shell:
 		"""
@@ -136,7 +136,7 @@ rule trimming:
 		trimming=get_liste_trimmed,
 	threads: 4
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	shell:
 		"""
 		#explications des parametres:
@@ -165,7 +165,7 @@ rule index_hisat2:
 	params:
 		chemin="../index/hisat2/hg38"
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	threads: 8
 	shell:
 		"""
@@ -186,7 +186,7 @@ rule hist2_align:
 		index_prefix="../index/hisat2/hg38/genome"
 	threads: 4
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	shell:
 		"""
 		#cree les dossiers parents si pas deja fait
@@ -222,7 +222,7 @@ rule stats_alignement:
 	log:
 		"logs/rnaseq/stat_alignement/{sample}.log"
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	threads: 2
 	shell:
 		"""
@@ -256,7 +256,7 @@ rule multiqc_alignement:
 	log:
 		"logs/rnaseq/stat_alignement/multiqc_alignement.log"
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	threads: 1
 	shell:
 		"""
@@ -278,7 +278,7 @@ rule quantification:
 	log:
 		"logs/rnaseq/counts/featurecounts.log"
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	threads: 4
 	shell:
 		"""
@@ -299,9 +299,9 @@ rule count_matrix:
 	output:
 		matrice="results/rnaseq/counts/counts_matrix.txt"
 	conda:
-		"workflow/envs/rnaseq.yaml"
+		"../envs/rnaseq.yaml"
 	script:
-		"scripts/count_matrix.py"
+		"workflow/scripts/count_matrix.py"
 
 rule DESeq2:
 	input:
@@ -315,9 +315,9 @@ rule DESeq2:
 	log:
 		"logs/rnaseq/deseq2/deseq2.log"
 	conda:
-		"workflow/envs/r_analysis.yaml"
+		"../envs/r_analysis.yaml"
 	script:
-		"scripts/deseq2_analysis.R"
+		"worflow/scripts/r_analysis.R"
 
 rule Filtre_log2:
 	input:
@@ -329,6 +329,6 @@ rule Filtre_log2:
 	log:
 		"logs/rnaseq/deseq2/filter_{group}.log"
 	conda:
-		"workflow/envs/rnaseq.yaml"
-	script:
-		"scripts/filtre_log2.py"
+		"../envs/rnaseq.yaml"
+	script:	
+		"worflow/scripts/filtre_log2.py"
