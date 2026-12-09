@@ -43,14 +43,16 @@ grn:
   threads: 6
 
 rnaseq:
-#enabled: s'il faut faire du trimming sur les fastq (a partir du rapport multiqc)
-#[samples], la liste des samples sur lesquels il faut faire du trimming, s'il faut en faire
 #Si enabled=true et que samples=[], alors tout les echantillons sont trimme
         trimming:
-                enabled:false
-                samples:[]
+                enabled: "false" #enabled: mettre "true" s'il faut faire du trimming sur les fastq (a partir du rapport multiqc)
+                samples: [] #[samples], la liste des samples sur lesquels il faut faire du trimming, s'il faut en faire
         deseq2:
                 fold_change_seuil: 2
         #2 veut dire qu'on garde les genes dont l'expression est double ou divise par 2
 #Reference de genome pour l'alignement, mettre le chemin vers le fichier fasta du genome de reference
-        genome_fasta: ""#mettre le bon chemin vers le fasta du genome
+        genome_fasta: ""
+        samples: "config/samples_rnaseq.tsv"
+        gtf: ""  #mettre le chemin du fichir d'annotation gtf du genome
+        prefixe_index_hisat2: "ressources/index/hisat2/hg38/genome" #c'est que le prefixe, pas les 8 fichiers
+        strandedness: 2 #kit TrueSeq donc 2 d'après la doc
