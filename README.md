@@ -33,19 +33,34 @@
 
 ## Bulk RNA-seq
 
-> À remplir.
+> La méthode consiste à étudier la quantification de différence d'expressions des gènes sous une condition particulière, ici l'effet du tamoxifen. On regarde cette différence d'expression dans le cas d'un tissu complet, sans regarder les différentes inter-cellulaires. Pour ce faire, l'adn du tissu à été lysé, pour libérer les ARN circulants, qui ont été isolés, puis enrichi et fragmentés. On effectue alors une transcriptase inverse sur ces fragment d'ARN, en les marquant avec des adaptateurs, et lorsqu'ils sont prêt, ils sont amplifiés par PCR. Enfin ils sont séquencés, et vient alors l'analyse des données que nous avons effectué.
 
 ### Données
+(exemple raccourci, voir samples_rnaseq.tsv pour le tableau complet)
+|Echantillons|Fichier FASTQ (concatené)|Condition|
+|-|-|-|
+|SRR6163826|single_SRR6163826.fastq.gz|controle|
+|SRR6163869|single_SRR6163869.fastq.gz|tamoxifen_6h|
 
 ### Méthode
+|Etape|Outil|
+|-|-|
+|Contrôle qualité|fastqc/multiqc|
+|Trimming|fastp|
+|Alignement/Indexation|Hisat2|
+|Statistiques alignement|Samtools|
+|Quantification|FeatureCounts|
+|Analyse statistique|DESeq2|
+
 
 ### Limites
 
+>Les données sont de grandes qualitées, l'alignement présente des statistiques suffisantes (98% de reads mappés), et la présence de 6 réplicat par condition permet une analyse statistique précise. Mais lors de l'annotation, nous n'avons eu qu'environ 60% de reads assignés, dû à une grosse partie de multi-mapping, ce qui évite un biais mais baisse la quantité de résultat qui peuvent continuer l'analyse.
 ---
 
 ## ChIP-seq
 
-> La méthode consiste à fixer les interactions ADN-Protéine, à lyser l'ADN, à immunoprécipiter l'ADN-Protéine avec un anticorps spécifique à nôtre protéine d’intérêt. Nous pouvons alors séquencer l'ADN ainsi précipiter et l'aligner sur une séquence de référence pour connaitre des sites de fixations de la protéine d’intérêt. La technique un contrôle appelé INPUT permettant de soustraire le bruit biologique et de la technique elle même.
+> La méthode consiste à fixer les interactions ADN-Protéine, à lyser l'ADN, à immunoprécipiter l'ADN-Protéine avec un anticorps spécifique à nôtre protéine d’intérêt. Nous pouvons alors séquencer l'ADN ainsi précipiter et l'aligner sur une séquence de référence pour connaitre des sites de fixations de la protéine d’intérêt. La technique utilise un contrôle appelé INPUT permettant de soustraire le bruit biologique et de la technique elle même.
 
 ### Données
 
