@@ -1,0 +1,5 @@
+sample	fastq	input_associe
+ER_E2_r1	IP_E2.fastq.gz	INPUT_pool
+ER_TAM_r1	IP_TAM.fastq.gz	INPUT_pool
+ER_VEH_r1	IP_VEH.fastq.gz	INPUT_pool
+INPUT_pool	INPUT.fastq.gz	-

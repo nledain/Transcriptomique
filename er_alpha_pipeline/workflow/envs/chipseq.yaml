@@ -1,4 +1,4 @@
-name: chipseq
+nname: chipseq
 channels:
   - conda-forge
   - bioconda
@@ -6,3 +6,7 @@ dependencies:
   - bowtie2
   - samtools
   - MACS3
+  - fastp
+  - deeptools
+  - bedtools
+

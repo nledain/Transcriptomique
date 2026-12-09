@@ -1,13 +1,15 @@
 channels:
   - conda-forge
-  - bioconda
+  - defaults
 dependencies:
   - python=3.10
-  - pyscenic
-  - arboreto
-  - ctxcore
   - pandas
-  - numpy
-  - networkx
+  - scipy
   - matplotlib
   - seaborn
+  - scanpy
+  - anndata
+  - networkx
+  - pip
+  - pip:
+      - grenadine

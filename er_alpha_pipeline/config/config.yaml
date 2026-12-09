@@ -1,0 +1,44 @@
+##CONFIG POUR CHIPSEQ##
+# Chemins relatifs à la racine du projet /Er_alpha_pipeline/
+samples: "config/samples_chipseq.tsv"
+fastq_dir: "data"
+bowtie2_index: resources/index/bowtie2/bwt  # préfixe, sans .1.bt2, .2.bt2, et tout 
+blacklist: resources/reference/toy_blacklist.bed
+gtf: resources/reference/toy.gtf
+genome_fasta: resources/toy_genome.fa   
+
+# A modifier après lecture du rapport MultiQC
+trimming: false
+exclure: []
+
+build_index: true 
+mapq : 30
+macs_q :  0.01
+
+macs_gsize: 200000
+macs_extra: "--nomodel --extsize 200"
+
+
+grn:
+
+  #Data au format 10X Genomics
+  matrice: "data/grn/GSM6031243_matrix.mtx.gz"
+  features: "data/grn/GSM6031243_features.tsv.gz"
+  barcodes: "data/grn/GSM6031243_barcodes.tsv.gz"
+  Tfs: "data/grn/Homo_sapiens_TF.txt"
+
+  # parametres qc
+  min_genes: 2000
+  max_genes: 7000
+  min_exp : 10000
+  max_exp : 50000
+  max_pct_mt: 15.0
+  min_cells_par_gene: 3
+  n_top_genes: 2500
+
+  # parametres genie3:
+ 
+  n_estimators: 100
+  max_features: "sqrt"
+  random_seed: 42
+  threads: 6
