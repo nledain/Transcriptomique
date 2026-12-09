@@ -13,7 +13,7 @@ wildcard_constraints:
     stage="bowtie2|filtrage"
 
 include: "rules/chipseq.smk"
-
+include: "rules/rnaseq.smk"
 
 PLOTS = (
     expand("results/chipseq/plots/{sample}_{kind}",
@@ -30,3 +30,9 @@ rule all:
         expand("results/chipseq/qc/samtools/{sample}.idxstats.txt", sample=ALL),
         expand("results/chipseq/bigwig/{sample}.bw", sample=ALL),
         PLOTS
+
+        #RnaSeq
+        "results/rnaseq/stat_alignement/multiqc_rnaseq_fastqc.html",
+        "results/rnaseq/stat_alignement/multiqc_alignement.html",
+        expand("results/rnaseq/deseq2/volcano_{group}.png", group=groupes_exp),
+        expand("results/rnaseq/deseq2/{group}_vs_vehicule_filtered.csv", group=groupes_exp)
