@@ -306,7 +306,7 @@ rule summits_fasta:
     conda: "../envs/chipseq.yaml"
     shell: 
         """
-        bedtools getfasta -fi {input.fasta} -bed {input.bed} -name 2> {log} | sed 's/::.*//' > {output}"
+        bedtools getfasta -fi {input.fasta} -bed {input.bed} -name 2> {log} | sed 's/::.*//' > {output}
         """
         ### bedtools getfasta : -fi (fichier fasta d'entrée) -bed (fichier bed d'entrée) -name (utilise le nom du pic comme nom de séquence)
         ### sed 's/::.*//' : supprime les informations après "::" ce qui permet de garder que le nom du peak 
