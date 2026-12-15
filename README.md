@@ -1,6 +1,6 @@
-# Caractérisation de biomarqueurs oncologiques pour les cancers du sein ER+.
+>Ce projet d'analyses de données de Transcriptomiques fait partit d'un projet scolaire centré sur le traitement au tamoxifène utilisé lors de cancer du sein. C'est une pipeline Snakemake pas tout à fait fonctionnelle, elle témoigne des avancées plus ou moins grandes qui ont été faites avec le groupe lors de ce projet.
 
-> Groupe 6 : Ugo Lessire, Adil Dekari, Thiago Pedro-Leray, Ledain Nael.
+# Caractérisation de biomarqueurs oncologiques pour les cancers du sein ER+.
 
 ## Table des matières : 
 
